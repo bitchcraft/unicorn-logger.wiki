@@ -24,8 +24,8 @@ const applyMethod = (methodName) => (args) => {
 }
 
 class UnicornLogger {
-	static globalMiddlewares = new OrderedSet()
-	middlewares = new OrderedSet()
+	static globalMiddlewares = new Immutable.OrderedSet()
+	middlewares = new Immutable.OrderedSet()
 	
 	// …
 	registerMethod(methodName: string) {
@@ -50,7 +50,7 @@ class UnicornLogger {
 
 	applyMiddlewares(methodName: string, args: Array<*>) {
 		if (!this.iterator) {
-			const middlewares = new OrderedSet(
+			const middlewares = new Immutable.OrderedSet(
 				Array.from(UnicornLogger.globalMiddlewares)
 					.concat(Array.from(this.middlewares))
 			);
