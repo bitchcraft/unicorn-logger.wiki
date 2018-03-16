@@ -29,13 +29,13 @@ class UnicornLogger {
 	
 	// …
 	registerMethod(methodName: string) {
-		if (this[methodName]) return typeof methodName === 'function';
+		if (this[methodName]) return typeof this[methodName] === 'function';
 		this[methodName] = applyMethod(methodName);
 		return true;
 	}
 
 	static registerMethod(methodName: string) {
-		if (UnicornLogger.hasOwnProperty(methodName)) return typeof methodName === 'function';
+		if (UnicornLogger.hasOwnProperty(methodName)) return typeof UnicornLogger.prototype[methodName] === 'function';
 		UnicornLogger.prototype.methodName = applyMethod(methodName);
 		return true;
 	}
@@ -69,7 +69,7 @@ class UnicornLogger {
 ```js
 interface middleware {
 	initialize?(logger: UnicornLoggerInstanceOrMutator): void;
-	call(methodName: string, next: (args: Array<*>) => void, args: Array<*>);
+	call?(methodName: string, next: (args: Array<*>) => void, args: Array<*>);
 }
 ```
 ### Example Middleware
