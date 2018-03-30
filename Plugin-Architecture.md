@@ -73,13 +73,13 @@ class ExamplePlugin {
 		logger.registerMethod('sample');      
 	}
 
-	log(args) {
-		console.log('example', ...args);
+	log(namespace, args) {
+		console.log(namespace, 'example', ...args);
 	}
 
-	call(method, next, ...args) {
+	call(method, logger, next, ...args) {
 		if (method === 'sample') {
-			this.log(args);
+			this.log(logger.namespace, args);
 			return next('Sampled!', ...args);
 		}
 		return next();
