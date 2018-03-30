@@ -9,12 +9,16 @@ As a plugin/middleware developer you
 * have to write a plugin that can be instantiated (new MyPlugin)
 * you can optionally expose `initalize()` and `call()` methods, basically implement the UnicornLoggerMiddleware interface
 	* `initalize(donkeycorn: UnicornLoggerInstanceOrMutator)` gives you the option to register new methods
-	* `call(methodName: string, next: (args: Array<*>) => void, args: Array<*>)`
+	* `call(methodName: string, logger: UnicornLogger, next: (args: Array<*>) => void, args: Array<*>)`
 
 ## UnicornLoggerInstanceOrMutator
 
 * `registerMethod(methodName: string)`
 * `use(middleware: UnicornLoggerMiddleware)`
+
+## UnicornLoggerInstance
+
+* `namespace: string`
 
 ## UnicornLoggerMiddleware
 ```js
@@ -43,6 +47,7 @@ interface UnicornLoggerMiddleware {
 	 * @public
 	 * @method call
 	 * @param {string} methodName Name of the method being called
+         * @param {UnicornLogger} logger The instance of UnicornLogger the method was called on
 	 * @param {function(args)} next Next function used to call the nex middleware,
 	 * use this with the members of args as params.
 	 * You can also choose to cancel the call by not calling next, this will also
@@ -51,14 +56,14 @@ interface UnicornLoggerMiddleware {
 	 * @returns {void}
 	 * @example
 	 *
-	 * call(method, next, args) {
-	 *   if (method === '') {
-	 *     this.fn(...args);
+	 * call(method, logger, next, args) {
+	 *   if (method === 'fn') {
+	 *     this.fn(logger.namespace, ...args);
 	 *   }
 	 *   next(...args);
 	 * }
 	 */
-	call?: (methodName: string, next: (...args: Array<*>) => void, args: Array<*>) => void;
+	call?: (methodName: string, logger: UnicornLogger, next: (...args: Array<*>) => void, args: Array<*>) => void;
 }
 ```
 ### Example Middleware
